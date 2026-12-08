@@ -4,7 +4,6 @@ import { sql } from "./lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  // Görev 5.1: Yayında olan iş ve staj deneyimlerini şirket adıyla birlikte çekme
   const deneyimler = await sql`
     SELECT i.*, s.ad AS sirket_adi
     FROM is_deneyimleri i
@@ -13,7 +12,6 @@ export default async function Home() {
     ORDER BY i.baslangic DESC NULLS LAST, i.id DESC
   `;
 
-  // Görev 5.2 (Görev 3.2 sorgusu): En uzun süren 5 deneyimi gün sayısıyla listeleme
   const oneCikanDeneyimler = await sql`
     SELECT id, pozisyon, baslangic, bitis,
            (COALESCE(bitis, CURRENT_DATE) - baslangic) AS gun
@@ -25,36 +23,49 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[#F1F6F9] text-[#212A3E] selection:bg-[#212A3E] selection:text-white">
-      {/* Üst Menü */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F1F6F9]/90 border-b border-[#9BA4B5]/40 shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-bold text-lg text-[#212A3E] tracking-tight hover:opacity-80 transition"
+            className="font-bold text-base sm:text-lg text-[#212A3E] tracking-tight hover:opacity-80 transition shrink-0 whitespace-nowrap"
           >
             Gamze Susam
           </Link>
-          <nav className="flex items-center gap-6 text-sm font-medium text-[#394867]">
-            <a href="#hakkimda" className="hover:text-[#212A3E] transition">
+          <nav className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-[#394867] overflow-x-auto whitespace-nowrap py-1">
+            <a
+              href="#hakkimda"
+              className="hover:text-[#212A3E] transition shrink-0"
+            >
               Hakkımda
             </a>
-            <a href="#deneyim-egitim" className="hover:text-[#212A3E] transition">
+            <a
+              href="#deneyim-egitim"
+              className="hover:text-[#212A3E] transition shrink-0"
+            >
               Eğitim &amp; Staj
             </a>
-            <a href="#projeler" className="hover:text-[#212A3E] transition">
+            <a
+              href="#projeler"
+              className="hover:text-[#212A3E] transition shrink-0"
+            >
               Projeler
             </a>
-            <a href="#sosyal-sorumluluk" className="hover:text-[#212A3E] transition">
+            <a
+              href="#sosyal-sorumluluk"
+              className="hover:text-[#212A3E] transition shrink-0"
+            >
               Sosyal Sorumluluk
             </a>
-            <Link href="/iletisim" className="hover:text-[#212A3E] transition">
+            <Link
+              href="/iletisim"
+              className="hover:text-[#212A3E] transition shrink-0 font-semibold text-[#212A3E]"
+            >
               İletişim
             </Link>
           </nav>
         </div>
       </header>
 
-      {/* Hero Bölümü */}
       <section className="max-w-4xl mx-auto px-6 pt-24 pb-16 text-left">
         <span className="inline-block py-1 px-3 mb-6 text-xs font-semibold tracking-wider text-[#394867] bg-[#9BA4B5]/20 rounded-full border border-[#9BA4B5]/40">
           BÜYÜK VERİ ANALİSTLİĞİ &amp; PORTFOLYO
@@ -92,7 +103,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Hakkımda */}
       <section id="hakkimda" className="max-w-4xl mx-auto px-6 py-16 border-t border-[#9BA4B5]/40">
         <h2 className="text-2xl font-bold mb-6 text-[#212A3E]">Hakkımda.</h2>
         <div className="space-y-4 text-base md:text-lg leading-relaxed text-[#394867]">
@@ -123,13 +133,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Eğitim ve Veritabanından Gelen İş & Staj Deneyimleri */}
       <section id="deneyim-egitim" className="max-w-4xl mx-auto px-6 py-16 border-t border-[#9BA4B5]/40">
         <h2 className="text-2xl font-bold mb-8 text-[#212A3E]">
           Eğitim ve Deneyim Geçmişi
         </h2>
 
-        {/* Akademik Eğitim Kartları */}
         <div className="space-y-6 mb-14">
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm">
             <span className="text-xs font-bold text-[#394867] tracking-wide">
@@ -164,7 +172,6 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Görev 5.2: Öne Çıkan Deneyimler (Görev 3.2 - En Uzun Süren 5 Deneyim) */}
         {oneCikanDeneyimler.length > 0 && (
           <div className="mb-14">
             <div className="flex items-center justify-between mb-4">
@@ -204,7 +211,6 @@ export default async function Home() {
           </div>
         )}
 
-        {/* Görev 5.1: Veritabanından Gelen Tüm Aktif İş ve Staj Deneyimleri */}
         <div>
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-bold text-[#212A3E]">
@@ -269,13 +275,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Öne Çıkan Gerçek Projeler */}
       <section id="projeler" className="max-w-4xl mx-auto px-6 py-16 border-t border-[#9BA4B5]/40">
         <h2 className="text-2xl font-bold mb-8 text-[#212A3E]">
           Öne Çıkan Gerçek Projeler
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Proje 1 */}
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
             <div>
               <span className="text-xs font-semibold text-[#394867]">
@@ -311,7 +315,6 @@ export default async function Home() {
             </a>
           </div>
 
-          {/* Proje 2 */}
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
             <div>
               <span className="text-xs font-semibold text-[#394867]">
@@ -342,7 +345,6 @@ export default async function Home() {
             </span>
           </div>
 
-          {/* Proje 3 */}
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
             <div>
               <span className="text-xs font-semibold text-[#394867]">
@@ -373,7 +375,6 @@ export default async function Home() {
             </span>
           </div>
 
-          {/* Proje 4 */}
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
             <div>
               <span className="text-xs font-semibold text-[#394867]">
@@ -406,7 +407,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Sosyal Sorumluluk */}
       <section
         id="sosyal-sorumluluk"
         className="max-w-4xl mx-auto px-6 py-16 border-t border-[#9BA4B5]/40"
@@ -455,7 +455,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer
         id="iletisim"
         className="max-w-4xl mx-auto px-6 py-12 border-t border-[#9BA4B5]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#394867]"

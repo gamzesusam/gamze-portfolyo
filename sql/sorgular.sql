@@ -1,3 +1,48 @@
+CREATE TABLE IF NOT EXISTS sirketler (
+  id   SERIAL PRIMARY KEY,
+  ad   TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS is_deneyimleri (
+  id            SERIAL PRIMARY KEY,
+  pozisyon      TEXT NOT NULL,
+  aciklama      TEXT,
+  calisma_sekli TEXT NOT NULL DEFAULT 'ofis',
+  baslangic     DATE,
+  bitis         DATE,
+  kategori_id   INT REFERENCES sirketler(id) ON DELETE SET NULL,
+  yayinda       BOOLEAN NOT NULL DEFAULT true
+);
+
+CREATE TABLE IF NOT EXISTS iletisim_mesajlari (
+  id              SERIAL PRIMARY KEY,
+  ad_soyad        TEXT NOT NULL,
+  eposta          TEXT NOT NULL,
+  mesaj           TEXT NOT NULL,
+  kvkk_onay       BOOLEAN NOT NULL DEFAULT false,
+  okundu          BOOLEAN NOT NULL DEFAULT false,
+  gonderim_zamani TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS yoneticiler (
+  id            SERIAL PRIMARY KEY,
+  eposta        TEXT NOT NULL UNIQUE,
+  sifre_hash    TEXT NOT NULL,
+  sifre_degisim TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS oturumlar (
+  token       TEXT PRIMARY KEY,
+  yonetici_id INT NOT NULL REFERENCES yoneticiler(id) ON DELETE CASCADE,
+  son_kullanim TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS imha_kayitlari (
+  id    SERIAL PRIMARY KEY,
+  adet  INT NOT NULL,
+  zaman TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 SELECT * 
 FROM is_deneyimleri 
 WHERE bitis IS NULL;
