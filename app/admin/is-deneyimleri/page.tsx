@@ -160,7 +160,6 @@ export default async function AdminIsDeneyimleriSayfasi() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {/* Yayında / Yayında Değil Düğmesi */}
                   <form action={yayinDurumuDegistir}>
                     <input type="hidden" name="id" value={item.id} />
                     <input
@@ -192,7 +191,6 @@ export default async function AdminIsDeneyimleriSayfasi() {
                 </div>
               </div>
 
-              {/* Satır İçi Düzenleme Formu (UPDATE) */}
               <details className="group">
                 <summary className="text-xs font-semibold text-slate-500 hover:text-[#1E293B] cursor-pointer select-none">
                   Kaydı Düzenle ▾

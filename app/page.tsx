@@ -313,6 +313,9 @@ export default async function Home() {
             >
               Canlı Projeyi Ziyaret Et →
             </a>
+            <Link href="/projeler/izmir-nobetci-eczane">
+             Vaka Çalışmasını İncele →
+            </Link>
           </div>
 
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
