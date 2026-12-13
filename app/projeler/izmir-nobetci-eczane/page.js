@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 export default function IzmirNobetciEczaneCaseStudy() {
-  const YOUTUBE_VIDEO_ID = "v=rWviCKFh7ms&feature=youtu.be";
+  const YOUTUBE_VIDEO_ID = "rWviCKFh7ms";
   const LIVE_APP_URL = "https://izmir-nobetci-eczane.vercel.app";
   const GITHUB_REPO_URL = "https://github.com/gamzesusam/izmir-nobetci-eczane";
 

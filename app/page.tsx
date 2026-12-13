@@ -313,9 +313,6 @@ export default async function Home() {
             >
               Canlı Projeyi Ziyaret Et →
             </a>
-            <Link href="/projeler/izmir-nobetci-eczane">
-             Vaka Çalışmasını İncele →
-            </Link>
           </div>
 
           <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
@@ -408,6 +405,45 @@ export default async function Home() {
             </span>
           </div>
         </div>
+        <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
+  
+        <div>
+          <span className="text-xs font-semibold text-[#394867]">
+            UX &amp; ERİŞİLEBİLİRLİK (LIGHTHOUSE 100)
+          </span>
+            <h3 className="text-lg font-bold text-[#212A3E] mt-1 mb-2">
+              İzmir Nöbetçi Eczane Bulucu
+            </h3>
+            <p className="text-sm text-[#394867] mb-4">
+               65+ yaş bireyler için en fazla 3 dokunuşla konum tabanlı en yakın 3 nöbetçi eczaneyi bulan, GitHub Actions ile günlük veri çeken erişilebilir kamu hizmeti arayüzü.
+            </p>
+        <div className="flex flex-wrap gap-2 text-xs text-[#212A3E] mb-4">
+          <span className="bg-[#F1F6F9] px-2.5 py-1 rounded border border-[#9BA4B5]/30">
+            Next.js
+          </span>
+          <span className="bg-[#F1F6F9] px-2.5 py-1 rounded border border-[#9BA4B5]/30">
+           Leaflet &amp; Chart.js
+          </span>
+          <span className="bg-[#F1F6F9] px-2.5 py-1 rounded border border-[#9BA4B5]/30">
+            GitHub Actions
+          </span>
+        </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+        <Link
+          href="/projeler/izmir-nobetci-eczane"
+          className="text-sm font-bold text-[#212A3E] hover:text-[#394867] hover:underline inline-flex items-center gap-1">
+            Vaka Çalışmasını İncele →
+         </Link>
+        <a
+          href="https://izmir-nobetci-eczane.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-[#394867] hover:underline inline-flex items-center gap-1">
+          Canlı Site ↗
+        </a>
+      </div>
+    </div>
       </section>
 
       <section
