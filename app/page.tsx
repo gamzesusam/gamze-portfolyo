@@ -405,6 +405,7 @@ export default async function Home() {
             </span>
           </div>
         </div>  
+       
         <div className="p-6 rounded-xl bg-white border border-[#9BA4B5]/40 shadow-sm flex flex-col justify-between hover:border-[#394867] transition">
                 <div>
                   <span className="text-xs font-semibold text-[#394867]">
