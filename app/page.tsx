@@ -437,7 +437,7 @@ export default async function Home() {
                     Vaka Çalışmasını İncele →
                   </Link>
                   <a
-                    href="https://izmir-nobetci-eczane.vercel.app"
+                    href="https://izmir-nobetci-eczane-seven.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-semibold text-[#394867] hover:underline inline-flex items-center gap-1"
